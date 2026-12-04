@@ -1,0 +1,92 @@
+show databases
+1. Creating database
+   create database database_name
+2. Deleting database
+   drop database database_name
+   
+3. use infodb   
+
+-----------------------------
+Constraint:-
+ 1. Primary key
+ 2. Unique key
+ 3. Foreign key constraint
+ 4. not null
+ 5. check
+ 6. default
+ 7. Auto-increment
+ 
+4. Creating table :-
+   create table student(
+     id int primary key auto_increment,
+     name varchar(100) not null,
+     contact varchar(10) unique key,
+     age int(3) check(age >= 18),
+     qualification varchar(50) default "Higher Secondary"
+   )  
+5. desc student [describe student]
+
+6. show create table student     
+     
+7. insert into student(name,contact,age) values('atul','9009111222',null)     
+     
+   INSERT INTO student (name, contact, age, qualification)
+VALUES
+('Rahul Sharma', '9876500001', 22, 'Graduation'),
+('Amit Verma', '9876500002', 24, 'Post Graduation'),
+('Priya Singh', '9876500003', 21, 'Graduation'),
+('Neha Patel', '9876500004', 23, 'Graduation'),
+('Rohit Jain', '9876500005', 25, 'Post Graduation'),
+('Ankit Gupta', '9876500006', 20, 'Higher Secondary'),
+('Sneha Mishra', '9876500007', 22, 'Graduation'),
+('Vikas Yadav', '9876500008', 26, 'Post Graduation'),
+('Pooja Sharma', '9876500009', 21, 'Graduation'),
+('Karan Mehta', '9876500010', 28, 'Post Graduation'),
+('Riya Joshi', '9876500011', 19, 'Higher Secondary'),
+('Mohit Soni', '9876500012', 23, 'Graduation'),
+('Anjali Tiwari', '9876500013', 24, 'Post Graduation'),
+('Deepak Kumar', '9876500014', 22, 'Graduation'),
+('Simran Kaur', '9876500015', 20, 'Higher Secondary'),
+('Manish Rajput', '9876500016', 27, 'Post Graduation'),
+('Kavita Rao', '9876500017', 25, 'Graduation'),
+('Nitin Choudhary', '9876500018', 21, 'Graduation'),
+('Swati Dubey', '9876500019', 23, 'Post Graduation'),
+('Arjun Malhotra', '9876500020', 29, 'Post Graduation');
+-----------------------------------------------------------
+Select :-  Complete Selection  :- select * from student
+           Partial Selection [Projection]  :- select id,name,age from student
+     
+limit :-
+  select id,name,age from student limit 5
+  select id,name,age from student limit 10,5
+order by :-
+  select id,name,age from student order by age
+
+where clause :- Filter
+select id,name,age from student where age = 25
+select id,name,age from student where age >=25 and age <= 30
+select id,name,age from student where age between 25 and 30
+select id,name,age from student where age = 25 or age = 30
+select id,name,age from student where age in(25,27,29)
+
+select id,name,age from student where age is NULL 
+select * from student where age >=25 and qualification="Post Graduation"
+
+
+
+
+
+
+
+
+
+
+
+
+     
+     
+     
+     
+     
+     
+     
