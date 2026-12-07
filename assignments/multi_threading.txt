@@ -1,0 +1,142 @@
+Q1. Create your first thread
+
+Create a program that:
+- Creates two threads.
+- Thread 1 prints numbers from 1 to 10.
+- Thread 2 prints alphabets from A to J.
+- Both threads should execute concurrently.
+Q2. Thread using Thread class
+
+Create a class NumberThread by inheriting from Thread.
+- Override the run() method.
+- Print numbers from 1 to 20.
+- Create and start three objects of this class.
+Q3. Execute multiple tasks
+
+Create three functions:
+- download_file() – prints Downloading file.
+- play_music() – prints Playing music.
+- send_email() – prints Sending email.
+Execute all three functions using separate threads.
+
+Q4. Identify the current thread
+
+Create five threads and print:
+- Thread name.
+- Thread ID.
+- Whether the thread is alive.
+- Main thread name.
+Use current_thread(), getName() alternatives where appropriate, ident, and is_alive().
+
+Q5. Use join()
+
+Create two threads:
+- First thread prints numbers 1–10.
+- Second thread prints numbers 11–20.
+Ensure the main thread waits until both threads finish before printing Main thread completed.
+
+Q6. Thread with arguments
+
+Create a function that accepts:
+- Student name.
+- Roll number.
+- Marks.
+Execute the function using a thread and pass arguments using args.
+
+Q7. Thread using target and class
+
+Implement the same task using two approaches:
+1. Thread(target=function)
+2. Inheriting from Thread class.
+Q8. Sleep and execution
+
+Create three threads that print their names five times.
+
+Use time.sleep() with different delays and observe the execution order.
+
+Level 2: Intermediate multithreading (9–15)
+Intermediate
+Q9. Demonstrate race condition
+
+Create a global variable:
+counter = 0
+
+
+
+Create two threads that increment the counter 1,000,000 times each.
+- Execute without a lock.
+- Execute with a lock.
+- Compare the results.
+Q10. Implement Lock
+
+Create a bank account class with:
+balance = 10000
+
+
+
+Create two threads:
+- Thread 1 withdraws ₹7000.
+- Thread 2 withdraws ₹5000.
+Use Lock to prevent inconsistent balance updates.
+
+Q11. Multiple threads with one Lock
+
+Create four threads that access a shared list.
+
+Each thread should:
+- Acquire a lock.
+- Append 5 elements to the list.
+- Release the lock.
+Verify the final list length.
+
+Q12. Demonstrate RLock
+
+Create a class BankAccount.
+
+Implement:
+- deposit()
+- withdraw()
+- display_balance()
+Make withdraw() call display_balance() internally.
+
+Use RLock to avoid deadlock when the same thread acquires the same lock again.
+
+Q13. Demonstrate Deadlock
+
+Create two locks:
+lock1 = Lock()lock2 = Lock()
+
+
+
+Create two threads:
+- Thread 1 acquires lock1 and then tries to acquire lock2.
+- Thread 2 acquires lock2 and then tries to acquire lock1.
+Observe the deadlock. Then fix it by acquiring locks in a consistent order.
+
+Q14. Thread-safe ticket booking
+
+Create a TicketBooking class.
+- Total available tickets = 10.
+- Create 20 customer threads.
+- Each customer attempts to book one ticket.
+- Only 10 customers should successfully book tickets.
+Use Lock.
+
+Q15. Thread-safe shared counter
+
+Create a counter class with:
+- increment()
+- decrement()
+- get_value()
+Execute 10 threads, each performing 10,000 operations.
+
+Ensure the final result is correct using synchronization.
+
+Level 3: Advanced multithreading (16–21)
+Advanced
+Q16. Producer-Consumer Problem
+
+Create two threads:
+- Producer generates numbers from 1 to 10.
+- Consumer consumes the generated numbers.
+Use queue.Queue for thread-safe communication.
