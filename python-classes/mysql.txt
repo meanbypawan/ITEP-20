@@ -72,6 +72,98 @@ select id,name,age from student where age in(25,27,29)
 select id,name,age from student where age is NULL 
 select * from student where age >=25 and qualification="Post Graduation"
 
+--------------------------------------------------------------------------------
+wild card character :-
+ %, _
+Fetch student record whose name starts with A
+select * from student where name like 'A%'
+select * from student where name like '%i'
+select * from student where name like '%a__'
+select * from student where name like '%sh%'
+2nd letter :- a 3rd last r
+select * from student where name like '_a%r__'
+
+
+select * from employee where dob = '2000-10-11'
+
+dob = "yyyy-mm-dd"
+
+year(dob)
+month(dob)
+day(dob)
+
+select * from employee where year(dob) >= 2000
+select * from employee where month(dob) = 10
+select * from employee where day(dob) = 1
+
+select * from employee where dob >= '1994-09-30'
+select * from employee where dob >= '1994-09-30' and dob <= '2000-08-30'
+select id, upper(concat(first_name,' ',last_name)) as name,dob from employee;
+
+select id,first_name,char_length(first_name) as length from employee
+select id,concat(first_name,' ',last_name) as name, upper(first_name), lower(last_name),
+char_length(first_name) as length, left(first_name,3),reverse(first_name) as reverse from employee
+
+select max(salary) from employee
+
+select * from employee where salary = ( select max(salary) from employee)
+
+select * from employee where salary = (select max(salary) from employee where salary != (select max(salary) from employee))
+
+select * from employee where salary = (
+  select max(salary) from employee where salary <(
+    select max(salary) from employee where salary <(
+      select max(salary) from employee)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
