@@ -1,0 +1,144 @@
+Level: Beginner to Intermediate
+Topics: INSERT, SELECT, WHERE, BETWEEN, IN, LIKE, BINARY LIKE, Date Functions, Aggregate Functions, String Functions.
+
+Use the following existing employee table:
+CREATE TABLE employee (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    dob DATE,
+    salary DECIMAL(10,2),
+    gender ENUM('Male', 'Female', 'Other')
+);
+
+
+Part 1: INSERT Queries
+1. Insert a new employee named Rahul Sharma, born on 15 March 1998, with a salary of 45000 and gender Male.
+2. Insert five employee records using a single INSERT statement.
+3. Insert an employee without specifying the ID.
+4. Insert an employee with a NULL value in the DOB column.
+5. Insert an employee with a salary of 60000 and gender Female.
+Part 2: SELECT Queries
+6. Display all employee records.
+7. Display only first name and last name.
+8. Display first name, last name and salary.
+9. Display employees in ascending order of salary.
+10. Display employees in descending order of DOB.
+11. Display the first five employee records.
+12. Display distinct gender values.
+Part 3: WHERE Clause
+13. Fetch employees whose salary is greater than 50000.
+14. Fetch employees whose salary is less than 40000.
+15. Fetch employees whose gender is Male.
+16. Fetch employees whose salary is exactly 60000.
+17. Fetch employees whose gender is Female and salary is greater than 50000.
+18. Fetch employees whose salary is greater than 40000 OR gender is Male.
+19. Fetch employees whose salary is not equal to 50000.
+20. Fetch employees whose DOB is before 1 January 1995.
+Part 4: BETWEEN Operator
+21. Fetch employees whose salary is between 40000 and 60000.
+22. Fetch employees whose DOB is between 1 January 1995 and 31 December 2000.
+23. Fetch employees whose salary is not between 50000 and 80000.
+24. Fetch employees whose ID is between 5 and 15.
+Part 5: IN Operator
+25. Fetch employees whose gender is either Male or Female.
+26. Fetch employees whose salary is 45000, 55000 or 65000.
+27. Fetch employees whose ID is 2, 5, 8, 12 or 15.
+28. Fetch employees whose first name is Amit, Rahul, Priya or Sneha.
+29. Fetch employees whose salary is not in 35000, 45000 and 55000.
+Part 6: LIKE Operator
+30. Fetch employees whose first name starts with 'A'.
+31. Fetch employees whose first name ends with 'a'.
+32. Fetch employees whose first name contains 'an'.
+33. Fetch employees whose last name starts with 'S'.
+34. Fetch employees whose first name has exactly five characters.
+35. Fetch employees whose first name has 'a' as the second character.
+36. Fetch employees whose last name contains exactly six characters.
+Part 7: BINARY LIKE Operator
+37. Fetch employees whose first name starts with uppercase 'A' using BINARY LIKE.
+38. Fetch employees whose first name starts with lowercase 'a' using BINARY LIKE.
+39. Fetch employees whose last name is exactly 'Sharma' using BINARY LIKE.
+40. Fetch employees whose last name is exactly 'sharma' using BINARY LIKE.
+Hint: LIKE is generally case-insensitive for MySQL columns using a case-insensitive collation. BINARY LIKE makes the comparison case-sensitive.
+Part 8: Date Functions
+Use YEAR(), MONTH() and DAY().
+41. Fetch employees born in the year 1995.
+42. Fetch employees born in the year 2000.
+43. Fetch employees born in March.
+44. Fetch employees born in December.
+45. Fetch employees born on the 15th day of any month.
+46. Fetch employees born in the year 1995 and month 5.
+47. Display employee names along with their birth year.
+48. Display employee names along with their birth month.
+49. Display employee names along with their birth day.
+50. Display employee names and calculate their current age using DOB.
+Part 9: Aggregate Functions
+Use MAX(), MIN(), SUM(), AVG() and COUNT().
+51. Find the maximum salary.
+52. Find the minimum salary.
+53. Calculate the total salary of all employees.
+54. Calculate the average salary.
+55. Count the total number of employees.
+56. Count the total number of male employees.
+57. Count the total number of female employees.
+58. Find the maximum DOB.
+59. Find the minimum DOB.
+60. Count employees whose salary is greater than 50000.
+Part 10: String Functions
+Practice the following MySQL string functions:
+Function	Purpose
+CONCAT()	Combine strings
+CONCAT_WS()	Combine strings with a separator
+LENGTH()	Find string length in bytes
+CHAR_LENGTH()	Find number of characters
+UPPER()	Convert to uppercase
+LOWER()	Convert to lowercase
+SUBSTRING()	Extract part of a string
+LEFT()	Extract characters from left
+RIGHT()	Extract characters from right
+TRIM()	Remove leading and trailing spaces
+LTRIM()	Remove leading spaces
+RTRIM()	Remove trailing spaces
+REPLACE()	Replace a substring
+REVERSE()	Reverse a string
+INSTR()	Find the position of a substring
+LOCATE()	Find the position of a substring
+REPEAT()	Repeat a string
+LPAD()	Add padding on the left
+RPAD()	Add padding on the right
+ASCII()	Return ASCII value of first character
+
+Assignment Questions
+61. Display the full name of every employee using CONCAT().
+62. Display full name separated by a hyphen using CONCAT_WS().
+63. Display all first names in uppercase.
+64. Display all last names in lowercase.
+65. Find the length of each employee's first name using LENGTH().
+66. Find the number of characters in each first name using CHAR_LENGTH().
+67. Extract the first three characters of every first name.
+68. Extract the last two characters of every last name.
+69. Display the first character of each employee's first name.
+70. Display the last character of each employee's last name.
+71. Replace the letter 'a' with '@' in every first name.
+72. Reverse all employee first names.
+73. Find the position of character 'a' in each first name using INSTR().
+74. Find the position of substring 'ar' in each first name using LOCATE().
+75. Display each first name repeated three times.
+76. Display first names with a total width of 10 characters using LPAD().
+77. Display first names with a total width of 10 characters using RPAD().
+78. Find the ASCII value of the first character of each employee's first name.
+79. Display the full name in uppercase and lowercase.
+80. Display first name and last name with their respective character lengths.
+
+Part 11: Practical Mixed Queries
+These questions combine multiple SQL concepts.
+81. Fetch female employees whose salary is between 40000 and 70000.
+82. Fetch employees born between 1995 and 2000.
+83. Fetch employees whose first name starts with 'A' and salary is greater than 40000.
+84. Fetch employees born in March or August.
+85. Fetch employees whose first name contains 'a' and gender is Male.
+86. Display the full name and salary of the highest-paid employee.
+87. Display employees whose salary is greater than the average salary.
+88. Fetch employees whose first name has more than five characters.
+89. Display the full name and age of employees born before 1995.
+90. Find the total salary of male and female employees separately.
