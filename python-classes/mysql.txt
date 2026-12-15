@@ -114,6 +114,75 @@ select * from employee where salary = (
   select max(salary) from employee where salary <(
     select max(salary) from employee where salary <(
       select max(salary) from employee)))
+0------------------------------------------------------------------------------
+Indexing :- Index is a database object
+Creating index :-
+  create index brand_index on product(brand)
+Droping index
+  drop index brand_index on product;
+-----------------------------------------------------------------------------  
+  
+Mapping :-
+  One To One :- Let Suppose We have two table A and B
+  If record of Table A is exactly assoicated with one record of Table-B
+  
+  One To Many :-
+   If record of Table A is associated with mutliple record of Table-B
+  
+  Many To Many :-
+   If record of Table A is associated with multiple record of Table-B and vice-versa
+   
+
+category(id,category_name)
+product(id,name,category_id)
+
+Fetch products along with category information
+
+select product.id,product.name,category.category_name from product inner join category
+on product.category_id = category.id
+
+user(id(primary key),name,city_id(Foreign key))
+city(id(primary key),city_name,state_id(Foreign key))
+state(id(primary key),state_name,country_id(Foreign key))
+country(id,country_name)
+
+select user.id,user.name,city.city_name,state.state_name,country.country_name
+from user inner join city on user.city_id = city.id
+inner join state on city.state_id = state.id
+inner join country on state.country_id = country.id
+
+create view user_details as select user.id,user.name,city.city_name,state.state_name,country.country_name
+from user inner join city on user.city_id = city.id
+inner join state on city.state_id = state.id
+inner join country on state.country_id = country.id
+
+select user.id,user.name,city.city_name,state.state_name,country.country_name
+from user left outer join city on user.city_id = city.id
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

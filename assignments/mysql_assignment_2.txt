@@ -1,0 +1,197 @@
+MySQL Practical Assignment
+Topic: Database Relationships, Views, Joins & Cascading Operations
+Intermediate Level
+Practical Based
+50 Questions
+
+Instructions:
+- Use MySQL 8.0 or later.
+- Write SQL queries for every question.
+- Execute each query and verify the output.
+- Use appropriate Primary Key, Foreign Key and constraints.
+- Do not insert duplicate or invalid foreign key values.
+Part 1: Mapping Cardinalities (15 Marks)
+Q1. One-to-One Relationship
+
+Create two tables: person and passport.
+
+Requirements:
+1. Person table: id, name, age.
+2. Passport table: id, passport_number, person_id.
+3. Make person_id a foreign key referencing person(id).
+4. Ensure one person can have only one passport.
+5. Insert 10 persons and 10 passports.
+Q2. One-to-Many Relationship
+
+Create two tables: department and employee.
+
+Requirements:
+1. Department: id, department_name.
+2. Employee: id, name, salary, department_id.
+3. One department can have multiple employees.
+4. Insert 5 departments and 20 employees.
+5. Write a query to display employees along with their department names.
+Q3. Many-to-Many Relationship
+
+Create three tables: student, course and student_course.
+
+Requirements:
+1. Student: id, name, email.
+2. Course: id, course_name, duration.
+3. Student_Course: student_id, course_id, enrollment_date.
+4. Create appropriate foreign keys.
+5. Use a composite primary key in the junction table.
+6. Insert 10 students, 5 courses and at least 20 enrollment records.
+Q4. Mapping Identification
+
+Identify the relationship and justify your answer:
+1. Country and State.
+2. Student and College (assuming each student belongs to one college).
+3. Student and Course.
+4. Employee and Employee ID Card (assuming each employee has one unique ID card).
+5. Category and Product.
+Part 2: SQL Views (15 Marks)
+Use the following tables:
+
+employee(id, name, salary, department_id)
+
+department(id, department_name)
+
+Q5. Create a view named employee_details that displays employee ID, name, salary and department name.
+
+Q6. Retrieve all records from employee_details.
+
+Q7. Create a view named high_salary_employees that displays employees whose salary is greater than 50,000.
+
+Q8. Update an employee's salary through the high_salary_employees view.
+
+Q9. Create a view named it_employees that displays only employees working in the IT department.
+
+Q10. Try inserting a new employee through the employee_details view. Check whether MySQL allows the operation. Explain why.
+
+Q11. Create a view named department_salary_summary displaying:
+- Department name
+- Total employees
+- Average salary
+- Maximum salary
+- Minimum salary
+Q12. Try updating a record through department_salary_summary. Explain why it succeeds or fails.
+
+Q13. Display all views available in your database.
+
+Q14. Check whether a particular view is updatable using information_schema.VIEWS.
+
+Q15. Delete the view high_salary_employees.
+Part 3: SQL Joins (20 Marks)
+Use these four tables:
+customer(id, name, city)
+
+orders(id, order_date, amount, customer_id)
+
+product(id, product_name, price, category_id)
+
+category(id, category_name)
+
+
+Q16. INNER JOIN
+
+Display customer names along with their order IDs and order amounts.
+
+Q17. LEFT JOIN
+
+Display all customers, including customers who have not placed any orders.
+
+Q18. RIGHT JOIN
+
+Display all orders along with customer details, including orders that do not have a matching customer (if the schema permits such data).
+
+Q19. Multiple Table JOIN
+
+Display the following information:
+- Customer name
+- Order ID
+- Order amount
+- Product name
+- Category name
+For this question, create an additional order_item table:
+order_item(
+    id,
+    order_id,
+    product_id,
+    quantity
+)
+
+
+Q20. Self JOIN
+
+Create an employee table with manager_id referencing employee.id.
+
+Display employee names along with their manager names.
+
+Q21. Aggregate JOIN
+
+Display the total number of orders placed by each customer.
+
+Q22. GROUP BY with JOIN
+
+Display department-wise employee count and average salary.
+
+Q23. HAVING with JOIN
+
+Display only those departments whose average salary is greater than 40,000.
+
+Q24. Multiple JOINs
+
+Display student names, course names and enrollment dates using the student, course and student_course tables.
+
+Q25. Find Records Without Matching Records
+
+Write queries to find:
+1. Customers who have never placed an order.
+2. Products that have never been ordered.
+3. Departments that have no employees.
+Part 4: Cascading Operations (20 Marks)
+Use the following relationship:
+
+country → state → city → user
+
+Q26. ON DELETE CASCADE
+
+Create the following tables with cascading delete:
+CREATE TABLE country (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    country_name VARCHAR(100)
+);
+
+CREATE TABLE state (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    state_name VARCHAR(100),
+    country_id INT,
+    FOREIGN KEY (country_id)
+    REFERENCES country(id)
+    ON DELETE CASCADE
+);
+
+
+Insert sample records and delete one country.
+
+Observe what happens to its associated states.
+
+Q27. Cascading Delete with Three Tables
+
+Create:
+- Country
+- State
+- City
+Configure ON DELETE CASCADE on both foreign keys.
+
+Delete one country and observe whether its states and cities are automatically deleted.
+
+Q28. ON UPDATE CASCADE
+
+Create two tables:
+- Department
+- Employee
+Configure ON UPDATE CASCADE on the foreign key.
+
+Update the department's primary key and observe the employee table
