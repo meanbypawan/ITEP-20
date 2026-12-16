@@ -1,0 +1,105 @@
+Part 1: Basic Level
+1. Display the total number of employees in each department.
+2. Find the average salary of each department.
+3. Find the maximum salary in each department.
+4. Find the minimum salary in each department.
+5. Calculate the total salary expenditure of each department.
+6. Count how many employees work in each city.
+7. Find the average salary of employees in each city.
+8. Display department-wise employee count and average salary.
+
+Part 2: Intermediate Level
+9. Find departments having more than 5 employees.
+
+   select department, count(*) as total from employees group by department having count(*) > 5
+   
+10. Find departments where the average salary is greater than ₹60,000.
+    select department, avg(salary) as avg_salary from employees group by department having avg(salary) > 60000
+    
+11. Find departments where the total salary expenditure is greater than ₹2,00,000.
+    select department, sum(salary) as total from employees group by department having sum(salary) > 60000 
+
+12. Find cities having more than 5 employees.
+    select city, count(*) as total from employees group by city having count(*) > 5
+    
+13. Find departments where the minimum salary is greater than ₹50,000.
+    select department from employees group by department having min(salary) > 50000
+    
+14. Find departments having at least 3 employees earning more than ₹60,000.
+    select department from employees where salary > 60000 group by department having count(*) > 3
+    
+15. Find cities where the average employee salary is greater than ₹60,000.
+    select city from employees group by city having avg(salary) > 600000
+    
+16. Find departments where the salary difference between the highest-paid and lowest-paid employee is greater than ₹30,000.
+    select department, max(salary) as highest, min(salary) as lowest, max(salary) - min(salary) as diff  from employees group by department having max(salary) - min(salary) > 30000;
+  
+    
+    
+===================================================
+Section A: ROW_NUMBER(), RANK() and DENSE_RANK()
+Basic – 5 Questions
+1. Display all employees with a unique row number based on salary in descending order.
+   select *, row_number() over(order by salary desc) as position from employees
+   
+2. Display employees with their salary rank using RANK().
+   select emp_id,emp_name,salary, rank() over(order by salary desc) as position from employees;
+
+3. Display employees with their salary rank using DENSE_RANK().
+
+4. Find the second-highest salary employee in the company using DENSE_RANK().
+   with emp_ranking as(select *,dense_rank() over(order by salary desc) as position from employees)
+   select * from emp_ranking where position = 2
+   
+5. Find the third-highest distinct salary in the company.
+   with emp_salary as( select *,dense_rank() over(order by salary desc) as position from employees)
+   select * from emp_salary where position = 3
+   
+Section B: PARTITION BY
+Intermediate – 5 Questions
+6. Assign a unique row number to employees within each department based on salary.
+  
+   select *, row_number() over(partition by department) as position from employees
+
+7. Calculate the department-wise average salary without using GROUP BY.
+   select *,avg(salary) over(partition by department) as avg_salary from employees
+   
+8. Calculate the total salary of each department and display it alongside every employee.
+
+9. Find the highest-paid employee in each department.
+   with emp_ranking as(select *, dense_rank() over(partition by department order by salary desc) as position from employees)
+   select * from emp_ranking where position = 1
+   
+10. Find the second-highest-paid employee in each department. Handle duplicate salaries correctly.
+    with emp_ranking as(select *, dense_rank() over(partition by department order by salary desc) as position from employees)
+    select * from emp_ranking where position = 2
+11. Find the top 2 highest-paid employees from each department.
+
+12. Find the bottom 2 lowest-paid employees from each department.
+
+13. Find employees whose salary is greater than their department's average salary.
+    with emp_details as(select *, avg(salary) over(partition by department) as avg_salary from employees)
+    select * from emp_details where salary > avg_salary
+14. Find departments where the highest salary is greater than ₹80,000.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
